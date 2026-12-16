@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a bug in Papirus Folder Extras
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install it?
+      options:
+        - AppImage
+        - Flatpak
+        - Linux archive (.tar.gz)
+        - From source (uv / python)
+    validations:
+      required: true
+  - type: input
+    id: distro-de
+    attributes:
+      label: Linux distro and desktop environment
+      placeholder: "e.g. Fedora 45, KDE Plasma 6 / GNOME / XFCE"
+    validations:
+      required: true
+  - type: input
+    id: papirus-version
+    attributes:
+      label: App version and Papirus theme
+      placeholder: "e.g. 0.1.0rc1, Papirus-Dark"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
