@@ -16,6 +16,8 @@
 
 </div>
 
+<a name="quick-start"></a>
+
 ## <img src="docs/images/rocket.svg" height="24" align="absmiddle" alt=""> Quick Start
 
 **Pre-release 0.1.0rc1** · Tested on Fedora KDE Plasma with Wayland.
@@ -63,6 +65,8 @@ Search for **Papirus Folder Extras** in KRunner or the application menu.
 
 </details>
 
+<a name="first-folder"></a>
+
 ## <img src="docs/images/folder-open.svg" height="24" align="absmiddle" alt=""> First Folder
 
 Give a Python project its own folder icon.
@@ -77,6 +81,8 @@ Give a Python project its own folder icon.
 <p align="center"><img src="docs/images/installed.png" width="100%" alt="The Installed tab shows the saved SVGs in a folder grid, with Apply to Folder below the list."></p>
 
 **Add Icons** saves artwork in your theme. **Apply to Folder** changes the icon setting in one folder’s hidden `.directory` file. File managers that read this setting show the new icon. Your project stays where it is.
+
+<a name="customisation"></a>
 
 ## <img src="docs/images/palette.svg" height="24" align="absmiddle" alt=""> Customisation
 
@@ -105,6 +111,8 @@ Use **Grid** to compare designs across several folders. Switch to **Single** to 
 > [!NOTE]
 > **Search all** sends your search text to Iconify. Choose **My SVGs** or a local catalogue to keep searches on your computer.
 
+<a name="theme-tools"></a>
+
 ## <img src="docs/images/folders.svg" height="24" align="absmiddle" alt=""> Theme Tools
 
 ### System Icons
@@ -129,6 +137,8 @@ The widget works without Panel Colorizer. Source installs need [Qt development f
 
 In **Themes**, use **Check Health** to find broken links, damaged SVGs and missing sizes. **Repair…** and **Update…** rebuild app-created themes from installed Papirus and back up the previous copy. **Export…** saves a complete `.tar.gz` archive without local tray rules or caches. See [Theme Health and Export](docs/usage.md#theme-health-and-export).
 
+<a name="commands"></a>
+
 ## <img src="docs/images/terminal.svg" height="24" align="absmiddle" alt=""> Commands
 
 Export SVGs without changing your desktop theme. With Papirus Dark installed, put your own `python.svg` in a `logos` directory next to the extracted executable and run the following command.
@@ -150,6 +160,8 @@ The generator runs without Qt. From the checkout, point it at a directory of SVG
 ```sh
 python3 generate.py --custom-icons ./logos --output ./out
 ```
+
+<a name="development"></a>
 
 ## <img src="docs/images/hammer.svg" height="24" align="absmiddle" alt=""> Development
 
