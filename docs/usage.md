@@ -5,17 +5,17 @@
 1. Choose **Search all** to search every available local catalogue and send the query to Iconify. Local results stay available if Iconify is offline. Choose a single local catalogue for offline browsing. **Iconify · Search all** searches just [Iconify](https://iconify.design/docs/api/search.html) and accepts scoped names such as `tabler:server`. **More Results** expands the online search.
 2. Highlight a row to preview it. **Dark** and **Light** filter by the variant names supplied by each project. **Color** includes named colour variants, local SVGs with non-grey hex colours in fills, strokes or gradients, and online sets marked as coloured. **All variants** also shows monochrome and unlabelled artwork. A filter can be empty when the source has no matching variant.
 3. Check icons across searches. **Search all** lets you install results from different catalogues together. **Select Results** checks visible matches. **Select All**, where offered, includes hidden rows too. **Clear** also clears checks from previous searches in that view.
-4. Under **Folder Colours**, choose a **Base Theme** and **Design**. **Desktop** follows your desktop theme. Changing the base theme loads its design and palette. Switching designs keeps the colours. All designs work with a standard Papirus base. You can also choose a preset, edit the three `#RRGGBB` fields or preview **KDE accent**.
+4. Under **Folder Colours**, choose a **Base Theme** and **Design**. **Desktop** reads the icon theme from KDE settings or Qt. If the preview uses the wrong theme, select a specific **Base Theme**. Changing the base theme loads its design and palette. Switching designs keeps the colours. All designs work with a standard Papirus base. You can also choose a preset, edit the three `#RRGGBB` fields or preview **KDE accent**.
 5. Expand **Placement** below **Folder Preview**. Drag the sliders or type values for **Zoom**, **X**, **Y** and **Rotate**. Positive X moves right, positive Y moves down, and positive angles rotate clockwise around the emblem. Each emblem keeps its own settings while the app is open. **Reset** restores only the highlighted emblem to the current design’s default placement.
-6. Click **Add Icons** to install the checked icons directly into the active KDE user theme. The app preserves stock artwork and adds any missing 16×16 Places entries to the theme index. Choose another writable user theme from **Install Target** if needed.
+6. Select a writable user theme under **Install Target** and click **Add Icons**. The app preserves stock artwork and adds any missing 16×16 Places entries to the theme index.
 7. To create a separate theme, click **Save as New Theme…**. You can save with the current colours and no checked icons.
 
 ### Create a Complete Theme
 
 1. Choose **Base Theme** for the folder design, colours and any previously saved emblems. You can use an older folder-only theme here.
-2. Click **Save as New Theme…** and enter a name such as `Solar Gold`. The app adds the prefix once and uses **Papirus Solar Gold** for both the directory and the name in KDE.
+2. Click **Save as New Theme…** and enter a name such as `Solar Gold`. The app adds the prefix once and uses **Papirus Solar Gold** for both the directory and the theme name.
 3. Pick **Dark** for dark desktop backgrounds or **Light** for light ones. This selects the installed Papirus variant for toolbar, panel and small icons. **Dark Paper** only changes the sheet inside the folder.
-4. Click **Save**. Open **System Settings → Colours & Themes → Icons**, select your theme and click **Apply**. Reopen System Settings if it was already open and the list is stale.
+4. Click **Save**. Select the theme in your desktop’s icon settings. On Xfce, use **Appearance → Icons**. On Plasma, use **System Settings → Colours & Themes → Icons** and click **Apply**. Reopen the settings window if the list is stale.
 
 The app copies the chosen Papirus variant into `${XDG_DATA_HOME:-$HOME/.local/share}/icons/` and includes your checked icons. It keeps applications, file types, devices, actions, symbolic icons, HiDPI sizes and all other directories supplied by that variant. The copy includes artwork normally shared with Papirus. It keeps the variant’s Breeze and hicolor fallbacks for missing icons.
 
@@ -32,6 +32,8 @@ Select a writable user theme in **System**. Choose **System Icons** for places a
 Search by icon name or select **Choose SVG…**. **Apply Icon** registers a scalable replacement under the theme’s `pfe/` directory. **Reset** removes the replacement. If the icon looks stale after you activate the theme, restart the affected app.
 
 ### Tray Icons
+
+Tray controls require KDE Plasma 6 and the AppImage, Linux archive or a source install. The Flatpak keeps the Tray tab disabled.
 
 Open **Tray** while the app is running. **Refresh** reads the current icons from Plasma over the session bus using `busctl`. The preview shows the app’s status. If the app advertises separate **Attention** or **Overlay** icons, they appear in their own rows. An embedded overlay is read-only.
 
@@ -57,7 +59,7 @@ Select a base in **Themes**. **New Theme…** creates a complete Dark or Light t
 
 - **Check Health** checks registered directories, SVG structure, links and custom icon sizes. It also compares complete app-created themes with installed Papirus. Missing stock icons can indicate a newer installed version.
 - **Repair…** and **Update…** both rebuild a writable app-created theme using the installed variant. Use Repair for damaged or missing files and Update after upgrading Papirus. Both keep recoverable custom folders, System and Tray replacements and local tray rules. Manual edits to stock icons may be replaced. The previous directory stays in `.pfe-backups/` beside your themes. Allow space for the new copy and each backup.
-- **Export…** saves a theme archive under an unused filename. Folder overlays are expanded using installed Papirus. The archive includes the custom artwork and omits local tray rules and caches. To use it elsewhere, extract the top-level theme folder into `~/.local/share/icons/` and choose it in **System Settings → Icons**.
+- **Export…** saves a theme archive under an unused filename. Folder overlays are expanded using installed Papirus. The archive includes the custom artwork and omits local tray rules and caches. To use it elsewhere, extract the top-level theme folder into `~/.local/share/icons/` and select it in your desktop’s icon settings.
 
 ### Folder Designs
 

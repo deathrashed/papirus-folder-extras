@@ -79,7 +79,15 @@ from .catalogue_search import (
 )
 from .folder_icon import set_folder_icon
 from .iconify_online import IconifyClient
-from .install_app import APP_ICON, APP_ID, APP_NAME, data_home
+from .install_app import (
+    APP_ICON,
+    APP_ID,
+    APP_NAME,
+    FLATPAK_ID,
+    data_home,
+    icon_home,
+    in_flatpak,
+)
 from .installed_editor import InstalledEditor
 from .placement import Placement
 from .tools_ui import Tools
@@ -231,7 +239,7 @@ class FolderExtras(QWidget):
         self.resize(980, 680)
 
         data = data_home()
-        self.user_roots = (data / "icons", Path.home() / ".icons")
+        self.user_roots = (icon_home(), Path.home() / ".icons")
         cache = data / "papirus-folder-extras"
         self.catalogues = {
             SIMPLE: Path(settings.value("catalogue", str(cache / "simple-icons" / "icons"))),
@@ -421,6 +429,9 @@ class FolderExtras(QWidget):
         self.tabs.setObjectName("mainTabs")
         for name in ("System", "Tray", "Themes"):
             self.tabs.addTab(name)
+        if in_flatpak():
+            self.tabs.setTabEnabled(3, False)
+            self.tabs.setTabToolTip(3, "Use the AppImage or Linux archive for Plasma tray integration.")
         left_layout.addWidget(self.tabs, 0, Qt.AlignmentFlag.AlignLeft)
         pages = QStackedWidget()
         pages.setObjectName("workspacePanel")
@@ -1508,7 +1519,7 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName(APP_ID)
     app.setApplicationDisplayName(APP_NAME)
-    app.setDesktopFileName(APP_ID)
+    app.setDesktopFileName(FLATPAK_ID if in_flatpak() else APP_ID)
     app.setWindowIcon(QIcon(str(APP_ICON)))
     window = FolderExtras(QSettings("Papirus Folder Extras", "Folder Extras"))
     window.show()

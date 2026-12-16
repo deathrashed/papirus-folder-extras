@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.deathrashed.PapirusFolderExtras</id>
+  <name>Papirus Folder Extras</name>
+  <summary>Customise Papirus folders and create icon themes</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.github.deathrashed">
+    <name>deathrashed</name>
+  </developer>
+  <description>
+    <p>Turn a logo or SVG into a Papirus folder icon. Preview a collection, adjust the size and position of each emblem and choose your folder colours.</p>
+    <p>Use an installed Papirus icon theme to create a complete dark or light theme. Check for missing icons and export your theme for another desktop.</p>
+  </description>
+  <launchable type="desktop-id">io.github.deathrashed.PapirusFolderExtras.desktop</launchable>
+  <url type="homepage">https://github.com/deathrashed/papirus-folder-extras</url>
+  <url type="bugtracker">https://github.com/deathrashed/papirus-folder-extras/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Preview installed folders in the selected theme</caption>
+      <image>https://raw.githubusercontent.com/deathrashed/papirus-folder-extras/main/docs/images/installed.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Adjust an emblem’s size, angle and position</caption>
+      <image>https://raw.githubusercontent.com/deathrashed/papirus-folder-extras/main/docs/images/placement.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0rc1" date="2026-12-16" type="development"/>
+  </releases>
+</component>

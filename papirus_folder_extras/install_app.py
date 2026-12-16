@@ -7,6 +7,7 @@ from pathlib import Path
 from shutil import copyfile
 
 APP_ID = "net.local.papirus-folder-extras"
+FLATPAK_ID = "io.github.deathrashed.PapirusFolderExtras"
 APP_NAME = "Papirus Folder Extras"
 ROOT = Path(__file__).resolve().parent
 APP_ICON = ROOT / "assets" / "icon.svg"
@@ -16,6 +17,16 @@ def data_home():
     return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 
 
+def in_flatpak():
+    return os.environ.get("FLATPAK_ID") == FLATPAK_ID
+
+
+def icon_home():
+    if in_flatpak():
+        return Path(os.environ.get("HOST_XDG_DATA_HOME") or Path.home() / ".local/share") / "icons"
+    return data_home() / "icons"
+
+
 def desktop_argument(argument):
     # Escape once for Exec's argument parser and again for the desktop value.
     argument = re.sub(r'(["\x60$\\])', r'\\\1', str(argument).replace("%", "%%"))
@@ -23,12 +34,20 @@ def desktop_argument(argument):
 
 
 def main():
+    if in_flatpak():
+        print("Flatpak manages the application launcher.")
+        return
     if find_spec("PySide6") is None:
         sys.exit("Install PySide6 in this Python environment before registering the app.")
     desktop = data_home() / "applications" / f"{APP_ID}.desktop"
     icon = data_home() / "icons" / "hicolor" / "scalable" / "apps" / f"{APP_ID}.svg"
     executable = desktop_argument(sys.executable)
-    if not getattr(sys, "frozen", False):
+    if getattr(sys, "frozen", False):
+        # The AppImage mount disappears when the process exits.
+        mount = os.environ.get("APPDIR")
+        if mount and os.environ.get("APPIMAGE") and Path(sys.executable).is_relative_to(mount):
+            executable = desktop_argument(os.environ["APPIMAGE"])
+    else:
         launcher = ROOT.parent / "gui.py"
         checkout = launcher.is_file() and (ROOT.parent / "pyproject.toml").is_file()
         executable += " -B " + (desktop_argument(launcher) if checkout else "-m papirus_folder_extras")

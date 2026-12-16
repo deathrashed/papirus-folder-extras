@@ -2,85 +2,121 @@
 
 <p align="center"><img src="docs/images/hero.svg" width="100%" alt="Papirus Folder Extras. Yellow app icon surrounded by Ghostty, Claude, YouTube and Spotify folders."></p>
 
-<p align="center"><strong>Create custom folders, build complete Papirus themes and style your KDE Plasma tray.</strong></p>
+<p align="center"><strong>Turn SVGs into Papirus folder icons and build a matching icon theme for your Linux desktop.</strong></p>
 
 <p align="center">
   <a href="#linux-download"><img src="docs/images/badge-linux.svg" height="28" alt="Linux"></a>
-  <a href="#first-folder"><img src="docs/images/badge-plasma.svg" height="28" alt="KDE Plasma"></a>
-  <a href="LICENSE"><img src="docs/images/badge-gpl.svg" height="28" alt="GPL 3.0"></a>
-  <a href="#run-from-source"><img src="docs/images/badge-python.svg" height="28" alt="Python"></a>
   <a href="#customisation"><img src="docs/images/badge-papirus.svg" height="28" alt="Papirus"></a>
+  <a href="#tray-icons"><img src="docs/images/badge-plasma.svg" height="28" alt="Optional KDE Plasma tray integration"></a>
+  <a href="#run-from-source"><img src="docs/images/badge-python.svg" height="28" alt="Python"></a>
+  <a href="LICENSE"><img src="docs/images/badge-gpl.svg" height="28" alt="GPL 3.0"></a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick Start</a> | <a href="#first-folder">First Folder</a> | <a href="#customisation">Customisation</a> | <a href="#theme-tools">Theme Tools</a> | <a href="#tray-icons">Tray Icons</a> | <a href="#commands">Commands</a> | <a href="#development">Development</a></p>
+<p align="center"><a href="#linux-download"><b>Download</b></a> · <a href="#desktop-support">Desktop Support</a> · <a href="#first-folder">First Folder</a> · <a href="#customisation">Customisation</a> · <a href="#theme-tools">Theme Tools</a> · <a href="#commands">CLI</a> · <a href="#help">Help</a></p>
 
 </div>
 
+Search for a logo, import your own SVG or browse a local icon collection. Preview a whole set of folders, fine-tune each emblem and save them to a personal theme. You can also export individual SVGs without changing your desktop.
+
+<p align="center"><img src="docs/images/installed.png" width="100%" alt="The Installed tab shows a grid of yellow Papirus folders with dark emblems, including Python, Docker and Spotify."></p>
+
 <a name="quick-start"></a>
-
-## <img src="docs/images/rocket.svg" height="24" align="absmiddle" alt=""> Quick Start
-
-**Pre-release 0.1.0rc1** · Tested on Fedora KDE Plasma with Wayland.
-
-Install the [Papirus icon theme](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) from your distribution. You can use an existing Papirus-compatible theme or create your own from Papirus Dark or Light.
-
-[Download the Linux build](#linux-download) or run from source with Git and [uv](https://docs.astral.sh/uv/).
-
-```sh
-git clone https://github.com/deathrashed/papirus-folder-extras.git
-cd papirus-folder-extras
-uv run --locked --python 3.12 python -m papirus_folder_extras
-```
-
 <a name="linux-download"></a>
 
-### <img src="docs/images/download.svg" height="20" align="absmiddle" alt=""> Linux Download
+## <img src="docs/images/download.svg" height="24" align="absmiddle" alt=""> Quick Start
 
-The Linux x86-64 build includes Python, Qt and the Plasma 6 tray widget.
+**Linux x86-64 · [0.1.0rc1 pre-release](https://github.com/deathrashed/papirus-folder-extras/releases/tag/v0.1.0rc1)**
 
-1. Sign in to GitHub and open the latest successful [Linux Build](https://github.com/deathrashed/papirus-folder-extras/actions/workflows/linux.yml) on `main`.
-2. Under **Artifacts**, download `papirus-folder-extras-linux-x86_64` and unzip it.
-3. Open a terminal in the unzipped directory and run these commands.
+Install the [Papirus icon theme](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme#third-party-packages) from your distribution first. The downloads include Python and Qt. Run the app as your regular user.
+
+| Download | Choose This If You Want |
+| --- | --- |
+| [**AppImage**](https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1/papirus-folder-extras-0.1.0rc1-linux-x86_64.AppImage) | One portable file with all features, including optional Plasma tray controls. |
+| [**Flatpak**](https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1/papirus-folder-extras-0.1.0rc1-linux-x86_64.flatpak) | A sandboxed theme editor with an application menu entry. The Tray tab is disabled. |
+| [**Linux Archive**](https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1/papirus-folder-extras-0.1.0rc1-linux-x86_64.tar.gz) | The standalone executable, documentation and licences. Works without FUSE. |
+
+### Download With curl
+
+From an empty directory, download the AppImage and verify its [SHA-256 checksum](https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1/SHA256SUMS) before launching it.
 
 ```sh
-sha256sum --check SHA256SUMS
-tar -xzf papirus-folder-extras-*-linux-x86_64.tar.gz
-cd papirus-folder-extras-*-linux-x86_64
-./papirus-folder-extras
+release=https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1
+file=papirus-folder-extras-0.1.0rc1-linux-x86_64.AppImage
+curl -fL "$release/$file" -o "$file" &&
+curl -fsSL "$release/SHA256SUMS" | grep -F "  $file" | sha256sum --check - &&
+chmod +x "$file" && "./$file"
 ```
-
-Build artifacts expire. You can also [run from source](#run-from-source) or [build the executable](#development).
 
 <details>
-<summary><img src="docs/images/package.svg" height="14" align="absmiddle" alt=""> <b>KDE Application Menu</b></summary>
+<summary><b>Install the Flatpak</b></summary>
 
-These commands copy the executable to your home directory and register it with KDE. They replace any previous copy at that path and your existing Papirus Folder Extras launcher.
+Install [Flatpak](https://flatpak.org/setup/) and enable Flathub for the GNOME 51 runtime. You can use this runtime on other desktops. The app comes directly from GitHub.
 
 ```sh
-install -Dm755 papirus-folder-extras "$HOME/.local/bin/papirus-folder-extras"
-"$HOME/.local/bin/papirus-folder-extras" --install-desktop
+release=https://github.com/deathrashed/papirus-folder-extras/releases/download/v0.1.0rc1
+file=papirus-folder-extras-0.1.0rc1-linux-x86_64.flatpak
+curl -fL "$release/$file" -o "$file" &&
+curl -fsSL "$release/SHA256SUMS" | grep -F "  $file" | sha256sum --check - &&
+flatpak install --user --bundle "./$file" &&
+flatpak run io.github.deathrashed.PapirusFolderExtras
 ```
 
-Search for **Papirus Folder Extras** in KRunner or the application menu.
+The app can write to your user icon directory and uses the network for Iconify. Imported artwork and settings stay in the sandbox. Use the file chooser to grant access to other files. If your desktop portal limits folder access, use the AppImage to apply an icon directly.
 
 </details>
 
+<details>
+<summary><b>Extract the Linux Archive</b></summary>
+
+After downloading the archive and checking it against the release checksums, run these commands from your download directory.
+
+```sh
+tar -xzf papirus-folder-extras-0.1.0rc1-linux-x86_64.tar.gz
+cd papirus-folder-extras-0.1.0rc1-linux-x86_64
+./papirus-folder-extras
+```
+
+</details>
+
+<details>
+<summary><b>Add the App to Your Application Menu</b></summary>
+
+Keep the AppImage or extracted executable in a permanent location. Run it with `--install-desktop` to register that path and the app icon for your user. For example, after downloading the AppImage and making it executable, run the following command.
+
+```sh
+./papirus-folder-extras-0.1.0rc1-linux-x86_64.AppImage --install-desktop
+```
+
+Search for **Papirus Folder Extras** in your launcher. Flatpak handles registration automatically.
+
+</details>
+
+<a name="desktop-support"></a>
+
+## <img src="docs/images/package.svg" height="24" align="absmiddle" alt=""> Desktop Support
+
+Papirus Folder Extras creates Linux icon themes. **KDE Plasma is optional.** You can use the themes on desktops that support Papirus, including Xfce, GNOME, Cinnamon, MATE and Plasma. The app has been tested on Fedora KDE Plasma with Wayland.
+
+| Feature | What You Need |
+| --- | --- |
+| Create and export folders | An installed Papirus-compatible theme. Choose **Base Theme** manually if **Desktop** detects the wrong one. |
+| Create a complete theme | Papirus Dark or Light installed and about 220 MiB of free space per theme. Select the result in your desktop’s icon settings. |
+| Apply an icon to one folder | A file manager that reads the `Icon` entry in `.directory`. Other file managers may offer their own custom icon picker. |
+| Dynamic tray icons and KDE Style | Plasma 6, `busctl` and the AppImage, Linux archive or [source install](#run-from-source). |
+
 <a name="first-folder"></a>
 
-## <img src="docs/images/folder-open.svg" height="24" align="absmiddle" alt=""> First Folder
+## <img src="docs/images/rocket.svg" height="24" align="absmiddle" alt=""> First Folder
 
-Give a Python project its own folder icon.
+Give a Python project its own icon without changing the system theme.
 
-1. In **Catalogue**, choose **Search all**, type `Python` and tick an emblem. To work offline, use **Import SVG…** or [open a local catalogue](docs/usage.md#open-a-local-catalogue).
-2. Choose **Single** to preview the result. For the yellow theme shown below, set **Face** to `#FFDA21`, **Tab** to `#A07E00` and **Emblem** to `#302713`.
-3. Choose how to save your icons.
-   - For an **existing theme**, select a writable user theme under **Install Target** and click **Add Icons**.
-   - For a **new theme**, click **Save as New Theme…**, enter `Solar Gold` and choose **Dark** or **Light**. Select **Papirus Solar Gold** in **System Settings → Colours & Themes → Icons** and click **Apply**.
-4. Open **Installed** and select the theme you saved to. Drag the project folder from your file manager onto the Python icon, or select the icon and click **Apply to Folder…**.
+1. In **Catalogue**, choose **Search all**, search for `Python` and tick an emblem. To work offline, choose **Import SVG…**.
+2. Choose **Single**. To match the screenshots, set **Face** to `#FFDA21`, **Tab** to `#A07E00` and **Emblem** to `#302713`.
+3. Click **Save as New Theme…**, enter `Solar Gold` and choose **Dark** or **Light**. If you already have a writable user theme, select it under **Install Target** and click **Add Icons** instead.
+4. Select **Papirus Solar Gold** in your desktop’s icon settings. On [Xfce](https://docs.xfce.org/xfce/xfce4-settings/appearance), open **Appearance → Icons**. On Plasma, open **System Settings → Colours & Themes → Icons**.
+5. In **Installed**, select your theme and the Python icon. Click **Apply to Folder…** or drop a local folder onto the icon.
 
-<p align="center"><img src="docs/images/installed.png" width="100%" alt="The Installed tab shows the saved SVGs in a folder grid, with Apply to Folder below the list."></p>
-
-**Add Icons** saves artwork in your theme. **Apply to Folder** changes the icon setting in one folder’s hidden `.directory` file. File managers that read this setting show the new icon. Your project stays where it is.
+**Add Icons** saves artwork in a theme. **Apply to Folder** updates that folder’s hidden `.directory` file and leaves the folder and its contents in place.
 
 <a name="customisation"></a>
 
@@ -125,7 +161,7 @@ Open **System** to replace a place, drive or application icon. Choose a user the
 
 ### Tray Icons
 
-Open **Tray** while the apps you want to customise are running. Click **Refresh** to see their current icons. Plasma 6 and `busctl` are required.
+In the AppImage, archive or source build, open **Tray** while the apps you want to customise are running. Click **Refresh** to see their current icons. Plasma 6 and `busctl` are required.
 
 - To **match the panel**, click **Enable Tray…** and tick **KDE Style**. This option is off by default. The bundled widget follows the panel’s light or dark text colour and lets Plasma show separate alerts and named badges. It keeps complex artwork in colour when needed. You can close Papirus Folder Extras.
 - To **customise a changing icon**, set a messenger’s idle icon, wait for an unread message, then click **Refresh** and set the unread icon. Named icons use the active theme. For file and embedded icons, enable the widget and choose **This Image** for each state. **All States** can hide new badges or progress changes.
@@ -141,50 +177,65 @@ In **Themes**, use **Check Health** to find broken links, damaged SVGs and missi
 
 ## <img src="docs/images/terminal.svg" height="24" align="absmiddle" alt=""> Commands
 
-Export SVGs without changing your desktop theme. With Papirus Dark installed, put your own `python.svg` in a `logos` directory next to the extracted executable and run the following command.
+Export SVGs without changing your desktop theme. With Papirus Dark installed, put your own `python.svg` in a `logos` directory next to the AppImage and run the following command.
 
 ```sh
-./papirus-folder-extras --generate --custom-icons ./logos --output ./out
+./papirus-folder-extras-0.1.0rc1-linux-x86_64.AppImage --generate --custom-icons ./logos --output ./out
 ```
 
 Open `out/48x48/places/folder-extra-custom-python.svg` to see the result. Use `--generate --help` for all options. The [command guide](docs/usage.md#generate-icons-from-the-terminal) covers other base themes, colours and installation checks.
 
-<a name="run-from-source"></a>
+<a name="help"></a>
 
-### <img src="docs/images/wrench.svg" height="20" align="absmiddle" alt=""> Run From Source
+## <img src="docs/images/wrench.svg" height="24" align="absmiddle" alt=""> Help
 
-With Python 3.10+ and PySide6 Essentials 6.10+ already installed, run `python3 gui.py`. Use `python3 install_app.py` to register this checkout in KDE. Keep the checkout in place while you use that launcher.
+| Problem | What to Try |
+| --- | --- |
+| **Add Icons** is unavailable | Tick an emblem and choose a writable user theme. Use **Save as New Theme…** if your only theme is system-wide. |
+| A new theme is missing | Reopen your desktop’s icon settings. Themes are saved in `$XDG_DATA_HOME/icons`, usually `~/.local/share/icons`. Check **Themes → Check Health**. |
+| A folder still looks unchanged | Refresh the file manager. If it ignores `.directory`, [export the SVG](#commands) and use its own icon picker if available. |
+| The AppImage cannot mount | Run it with `--appimage-extract-and-run` or use the Linux archive. |
 
-The generator runs without Qt. From the checkout, point it at a directory of SVGs.
+### Updates and Removal
 
-```sh
-python3 generate.py --custom-icons ./logos --output ./out
-```
+Download a newer build from [Releases](https://github.com/deathrashed/papirus-folder-extras/releases). Replace the AppImage or executable and run `--install-desktop` again if its path changed. For a sideloaded Flatpak, uninstall the previous build without deleting its data, then install the new bundle.
+
+If you enabled the Plasma widget, choose **Tray → Disable Tray…** before removing the app. Delete the AppImage or extracted directory, or run `flatpak uninstall --user io.github.deathrashed.PapirusFolderExtras`. For a manually registered launcher, remove `applications/net.local.papirus-folder-extras.desktop` and `icons/hicolor/scalable/apps/net.local.papirus-folder-extras.svg` under your user data directory.
+
+Your themes and folder assignments remain. Switch to another theme before deleting a custom one. Folders that reference removed icons may need a new assignment.
+
+### Report a Problem
+
+Check the [user guide](docs/usage.md) or [open an issue](https://github.com/deathrashed/papirus-folder-extras/issues). Include the app version, package format, distribution, desktop, file manager and the steps to reproduce the problem. Remove private paths from logs and screenshots.
 
 <a name="development"></a>
+<a name="run-from-source"></a>
 
-## <img src="docs/images/hammer.svg" height="24" align="absmiddle" alt=""> Development
+## <img src="docs/images/hammer.svg" height="24" align="absmiddle" alt=""> Run From Source
 
-Install [the build dependencies](docs/building.md#building-and-testing) and use uv to build the Linux x86-64 executable, release archive, source archive and Python wheel. The build runs the tests and checks the executable in a temporary profile.
+With Git and [uv](https://docs.astral.sh/uv/) installed, run the following commands.
 
 ```sh
-./scripts/build-release.sh
-(cd dist && sha256sum --check SHA256SUMS)
+git clone https://github.com/deathrashed/papirus-folder-extras.git
+cd papirus-folder-extras
+uv run --locked --python 3.12 python -m papirus_folder_extras
 ```
 
+With Python 3.10+ and PySide6 Essentials 6.10+ installed, use `python3 gui.py`. The standalone generator needs only Python and the theme files. Try `python3 generate.py --help`.
+
+Contributions are welcome. See [Building and Testing](docs/building.md) for dependencies, tests and local builds.
+
 <details>
-<summary><img src="docs/images/folders.svg" height="14" align="absmiddle" alt=""> <b>Repository Structure</b></summary>
+<summary><b>Repository Structure</b></summary>
 
 ```text
 papirus-folder-extras/
-├── papirus_folder_extras/   # Desktop app and SVG generator
-│   └── assets/              # App icon, folder templates and Qt styling
-├── tests/                   # GUI, installer and generator tests
-├── scripts/                 # Builds, checks and screenshots
-└── docs/                    # User guide and build instructions
+├── papirus_folder_extras/   # Desktop app, generator and Plasma widget
+├── packaging/               # Desktop entry and AppStream metadata
+├── scripts/                 # Builds, package checks and screenshots
+├── tests/                   # GUI, generator and installer tests
+└── docs/                    # User guide, build instructions and glossary
 ```
-
-See [Building and Testing](docs/building.md) for the test command, screenshot instructions and release checklist.
 
 </details>
 

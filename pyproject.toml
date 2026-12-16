@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "papirus-folder-extras"
 dynamic = ["version"]
-description = "Browse, customise and install Papirus folder icons on KDE Plasma"
+description = "Create custom Papirus folder icons and complete icon themes on Linux"
 readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]

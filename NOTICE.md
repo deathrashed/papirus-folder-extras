@@ -32,3 +32,8 @@ Qt shared libraries, [ICU](licenses/ICU.txt) and the [PyInstaller bootloader](ht
 The Linux archive includes the Python and bootloader licence texts alongside
 the [LGPL version 3](licenses/LGPL-3.0-only.txt) and GPL version 3.
 The source distribution includes the build script and dependency versions.
+
+## AppImage
+
+The AppImage adds the [AppImage type 2 runtime](https://github.com/AppImage/type2-runtime/tree/fedfad51acc2860b2916a1eef32ba4a500ff31ef).
+See its [licence and dependency notices](licenses/AppImage-runtime.txt).

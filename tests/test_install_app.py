@@ -45,3 +45,18 @@ class InstallAppTest(unittest.TestCase):
                                     text=True, capture_output=True, timeout=10)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("Papirus Folder Extras", result.stdout)
+
+    def test_appimage_launcher_survives_unmount(self):
+        from unittest.mock import patch
+
+        from papirus_folder_extras import install_app
+
+        with tempfile.TemporaryDirectory() as scratch:
+            appimage = Path(scratch) / "Papirus Extras.AppImage"
+            appimage.touch()
+            mount = Path(scratch) / ".mount"
+            with patch.dict(os.environ, XDG_DATA_HOME=scratch, APPIMAGE=str(appimage), APPDIR=str(mount)), \
+                    patch.object(sys, "frozen", True, create=True), patch.object(sys, "executable", str(mount / "AppRun")):
+                install_app.main()
+            desktop, = (Path(scratch) / "applications").glob("*.desktop")
+            self.assertIn(f'Exec="{appimage}"', desktop.read_text().splitlines())

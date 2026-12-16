@@ -1681,3 +1681,16 @@ class GuiTest(unittest.TestCase):
                 w.tools.refresh.click()
                 self.wait_tools()
                 self.assertFalse(style.isEnabled())
+
+    def test_flatpak_writes_themes_to_host_and_keeps_catalogue_private(self):
+        from papirus_folder_extras.gui import FolderExtras
+        host = self.root / "host"
+        make_theme(host / "icons" / "Host Theme")
+        with patch.dict(os.environ, FLATPAK_ID="io.github.deathrashed.PapirusFolderExtras",
+                        HOST_XDG_DATA_HOME=str(host)):
+            window = FolderExtras(QSettings(str(self.root / "sandbox.ini"), QSettings.Format.IniFormat))
+            self.addCleanup(window.close)
+            self.assertEqual(window.user_roots[0], host / "icons")
+            self.assertGreater(window.target_theme.findText("Host Theme"), 0)
+            self.assertFalse(window.tabs.isTabEnabled(3))
+            self.assertEqual(window.icons.count(), 3)

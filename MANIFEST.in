@@ -1,5 +1,6 @@
 include gui.py generate.py install_app.py uv.lock
-recursive-include docs *.md
+include docs/GLOSSARY.md docs/building.md docs/usage.md
 include docs/images/*.png docs/images/*.svg
 recursive-include scripts *.sh *.py *.spec
 recursive-include tests *.py
+recursive-include packaging *.desktop *.xml

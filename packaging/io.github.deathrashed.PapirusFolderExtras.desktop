@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Papirus Folder Extras
+Comment=Create custom Papirus folder icons and complete icon themes
+Exec=papirus-folder-extras
+Icon=io.github.deathrashed.PapirusFolderExtras
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=Papirus;Folders;Icons;Themes;

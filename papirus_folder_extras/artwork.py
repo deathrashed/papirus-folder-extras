@@ -4,11 +4,12 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from .install_app import in_flatpak
 from .installation import MARK, SIZES, managed_source, theme_index
 
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
-DEFAULT_THEME = Path("/usr/share/icons/Papirus-Dark")
+DEFAULT_THEME = Path("/run/host/share" if in_flatpak() else "/usr/share") / "icons/Papirus-Dark"
 # Emblem centre and width on the 48-unit folder canvas.
 DESIGNS = {
     "default": (24, 29, 18),

@@ -18,7 +18,7 @@ trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/$name"
 cp dist/papirus-folder-extras LICENSE NOTICE.md README.md "$stage/$name/"
 mkdir -p "$stage/$name/docs/images" "$stage/$name/licenses"
-cp docs/*.md "$stage/$name/docs/"
+cp docs/{GLOSSARY,building,usage}.md "$stage/$name/docs/"
 cp docs/images/*.{png,svg} "$stage/$name/docs/images/"
 cp licenses/*.txt "$stage/$name/licenses/"
 "$python" - "$stage/$name/licenses" <<'PY'

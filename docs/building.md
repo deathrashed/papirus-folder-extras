@@ -23,7 +23,7 @@ HTTP fixture for online searches.
 
 ## README Screenshots
 
-From the project root, regenerate the **Placement** and **Installed** screenshots with the release version of Qt and a local [Simple Icons](https://github.com/simple-icons/simple-icons) checkout.
+From the project root, regenerate the **Placement**, **Installed** and **System** screenshots with the release version of Qt and a local [Simple Icons](https://github.com/simple-icons/simple-icons) checkout.
 
 ```sh
 uv run --locked --python 3.12 --group release python -m scripts.capture_readme /path/to/simple-icons/icons
@@ -31,7 +31,7 @@ uv run --locked --python 3.12 --group release python -m scripts.capture_readme /
 
 The script uses the installed Papirus-Dark theme to build a yellow Papirus Folder Extras theme in a temporary
 profile, installs sample icons and captures the app at double resolution.
-Review both PNGs in `docs/images/` before sharing them. The banner (`hero.svg`),
+Review all three PNGs in `docs/images/` before sharing them. The banner (`hero.svg`),
 Lucide heading icons and white-framed badges live alongside the screenshots.
 
 ## Build a Release Candidate
@@ -61,13 +61,25 @@ Review the [notices](../NOTICE.md), individual artwork terms and bundled
 runtime licences before publishing. Distribute the corresponding source with
 the binary. The workflow builds downloadable artifacts without publishing a release.
 
+## AppImage and Flatpak
+
+After the release build, install Flatpak, squashfs-tools, desktop-file-utils, AppStream and curl. Use the GNOME 51 runtime for Qt Network’s Kerberos dependency. Run these commands with Flathub configured.
+
+```sh
+flatpak install flathub org.gnome.Platform//51
+./scripts/package-linux.sh
+```
+
+The script checks the AppImage runtime against a pinned hash, adds the AppImage and Flatpak bundle to `dist/` and updates `SHA256SUMS`.
+
 ## Repository Layout
 
 ```text
 papirus_folder_extras/     Python package, desktop UI and SVG generator
 └── assets/                Folder templates, app icon and Qt styling
 tests/                     Generator, desktop, installation and GUI tests
-scripts/                   Linux build and binary smoke checks
+scripts/                   Linux builds, packaging and binary smoke checks
+packaging/                 Desktop entry and AppStream metadata
 docs/                      User guide, build instructions and glossary
 licenses/                  Third-party licence texts
 ```

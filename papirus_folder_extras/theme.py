@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
 from .artwork import tag
-from .install_app import data_home
+from .install_app import icon_home
 from .installation import theme_index
 
 
@@ -32,7 +32,7 @@ def default_variant(base):
 
 def theme_roots(base):
     system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
-    roots = [base.parent, data_home() / "icons", Path.home() / ".icons"]
+    roots = [base.parent, icon_home(), Path.home() / ".icons"]
     roots.extend(Path(d) / "icons" for d in system.split(":") if d)
     return roots
 
