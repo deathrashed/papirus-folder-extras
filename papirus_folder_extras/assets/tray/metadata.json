@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "net.local.papirusfolderextras.traystyle",
+        "Name": "Papirus Folder Extras Tray Style",
+        "Description": "Display local tray icon replacements from the selected icon theme",
+        "Icon": "folder",
+        "Version": "1.1",
+        "License": "GPL-3.0",
+        "Category": "Utilities"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

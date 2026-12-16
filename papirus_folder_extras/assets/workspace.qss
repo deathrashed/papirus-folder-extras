@@ -1,0 +1,262 @@
+QWidget#workspace {
+    background: $window;
+    color: $text;
+}
+QWidget#workspace QLabel {
+    color: $text;
+    background: transparent;
+}
+QWidget#workspace QLabel[role="heading"] {
+    color: $text;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 28px;
+}
+QWidget#workspace QLabel[role="muted"] {
+    color: $muted;
+    font-size: 12px;
+}
+QFrame#workspacePanel {
+    background: $panel;
+    border: 1px solid $border;
+    border-radius: 8px;
+}
+QFrame#divider {
+    background: $border;
+    border: none;
+}
+QFrame#workspacePanel QLabel[role="muted"] {
+    min-height: 28px;
+}
+QListWidget#catalogueList, QListView#folderGrid {
+    background: $panel;
+    border: none;
+    color: $text;
+    padding: 0;
+    outline: 0;
+}
+QListView#folderGrid::item {
+    min-width: 102px;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+QWidget#workspace QLabel#previewName {
+    color: $text;
+    font-weight: 600;
+    font-size: 14px;
+}
+QListWidget#catalogueList::item {
+    min-height: 24px;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+QListWidget#catalogueList::item:hover, QListView#folderGrid::item:hover {
+    background: $hover;
+}
+QListWidget#catalogueList::item:selected, QListView#folderGrid::item:selected {
+    background: $selected;
+    color: $on_selected;
+}
+QListWidget#catalogueList::item:focus, QListView#folderGrid::item:focus {
+    border-color: $focus;
+}
+QListWidget#catalogueList::indicator:unchecked {
+    width: 14px;
+    height: 14px;
+    background: $input;
+    border: 1px solid $checkbox;
+    border-radius: 3px;
+}
+QWidget#workspace QListView QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+}
+QWidget#workspace QListView QScrollBar::handle:vertical {
+    background: $checkbox;
+    border: 1px solid $input;
+    border-radius: 4px;
+    min-height: 22px;
+}
+QWidget#workspace QListView QScrollBar::add-line:vertical,
+QWidget#workspace QListView QScrollBar::sub-line:vertical {
+    height: 0;
+}
+QWidget#workspace QListView QScrollBar::add-page:vertical,
+QWidget#workspace QListView QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+QWidget#workspace QPushButton,
+QWidget#workspace QLineEdit,
+QWidget#workspace QSpinBox,
+QWidget#workspace QComboBox {
+    min-height: 20px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid $border;
+    color: $text;
+    background: $control;
+    selection-background-color: $selected;
+    selection-color: $on_selected;
+}
+QWidget#workspace QComboBox {
+    padding-right: 22px;
+}
+QWidget#workspace QComboBox::drop-down {
+    border: none;
+    width: 23px;
+}
+QWidget#workspace QComboBox::down-arrow {
+    image: url("$assets/chevron-down.svg");
+    width: 14px;
+    height: 14px;
+}
+QWidget#workspace QComboBox QAbstractItemView {
+    color: $text;
+    background: $control;
+    border: 1px solid $border;
+    selection-background-color: $selected;
+    selection-color: $on_selected;
+    outline: 0;
+}
+QWidget#workspace QLineEdit {
+    background: $input;
+    placeholder-text-color: $muted;
+}
+QWidget#workspace QLineEdit#folderName {
+    font-weight: 600;
+    font-size: 14px;
+    background: transparent;
+    border-color: transparent;
+}
+QWidget#workspace QLineEdit#folderName:hover {
+    background: $input;
+    border-color: $border;
+}
+QWidget#workspace QLineEdit#folderName:focus {
+    background: $input;
+    border-color: $focus;
+}
+QWidget#workspace QLineEdit[colourField="true"] {
+    font-family: monospace;
+}
+QWidget#workspace QPushButton:hover, QWidget#workspace QComboBox:hover {
+    background: $hover;
+    border-color: $focus;
+}
+QWidget#workspace QPushButton:pressed {
+    background: $pressed;
+}
+QWidget#workspace QPushButton:focus,
+QWidget#workspace QLineEdit:focus,
+QWidget#workspace QSpinBox:focus,
+QWidget#workspace QComboBox:focus {
+    border-color: $focus;
+}
+QWidget#workspace QPushButton:disabled,
+QWidget#workspace QLineEdit:disabled {
+    background: $disabled;
+    border-color: $border;
+    color: $muted;
+}
+QWidget#workspace QPushButton#primaryAction {
+    background: $selected;
+    color: $on_selected;
+    border-color: $selected;
+    font-weight: 700;
+}
+QWidget#workspace QPushButton#primaryAction:hover {
+    background: $accent_hover;
+}
+QWidget#workspace QPushButton#primaryAction:focus {
+    border-color: $on_selected;
+}
+QWidget#workspace QPushButton#primaryAction:pressed {
+    background: $accent_pressed;
+}
+QWidget#workspace QPushButton#primaryAction:disabled {
+    background: $accent_disabled;
+    border-color: $border;
+    color: $muted;
+}
+QSplitter#workspaceSplit::handle {
+    background: $window;
+    width: 13px;
+}
+QSplitter#workspaceSplit::handle:hover {
+    background: $hover;
+}
+QWidget#workspace QTabBar::tab {
+    color: $muted;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 26px;
+    padding: 0 9px;
+    border-bottom: 2px solid transparent;
+}
+QWidget#workspace QTabBar::tab:selected {
+    color: $text;
+    border-bottom-color: $focus;
+}
+QWidget#workspace QTabBar::tab:hover,
+QWidget#workspace QToolButton:hover {
+    background: $hover;
+}
+QWidget#workspace QToolButton {
+    background: transparent;
+    color: $text;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 26px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0 5px 0 0;
+}
+QWidget#workspace QToolButton:focus {
+    border-color: $focus;
+}
+QWidget#workspace QToolButton:disabled {
+    color: $muted;
+}
+QWidget#workspace QSlider::groove:horizontal {
+    background: $border;
+    height: 4px;
+    border-radius: 2px;
+}
+QWidget#workspace QSlider::sub-page:horizontal {
+    background: $checkbox;
+    border-radius: 2px;
+}
+QWidget#workspace QSlider::handle:horizontal {
+    background: $text;
+    border: 1px solid $control;
+    border-radius: 7px;
+    width: 12px;
+    margin: -5px 0;
+}
+QWidget#workspace QSlider::handle:horizontal:hover,
+QWidget#workspace QSlider::handle:horizontal:focus {
+    border-color: $focus;
+    background: $on_selected;
+}
+
+QWidget#workspace QTabBar#mainTabs::tab {
+    padding: 0 4px;
+    font-size: 13px;
+}
+QWidget#workspace QPushButton#chooseTile {
+    min-height: 104px;
+    padding: 0;
+    color: $muted;
+    font-size: 32px;
+    border: 2px dashed $border;
+    border-radius: 12px;
+}
+QWidget#workspace QPushButton#chooseTile:hover,
+QWidget#workspace QPushButton#chooseTile:focus {
+    color: $text;
+    border-color: $focus;
+    background: $hover;
+}
